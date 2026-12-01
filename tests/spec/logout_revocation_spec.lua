@@ -159,7 +159,7 @@ describe("when a logout opens a session that is due for a rolling refresh", func
     assert.are.equals(200, logout_status)
   end)
 
-  it("revokes the session id of the cookie presented at logout", function()
+  it("revokes the session of the cookie presented at logout", function()
     local _, replay_status = http.request({
       url = "http://127.0.0.1/default/t",
       headers = { cookie = cookie },

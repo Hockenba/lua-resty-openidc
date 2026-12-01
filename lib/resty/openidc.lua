@@ -2094,8 +2094,8 @@ function openidc.authenticate(opts, target_url, unauth_action, session_or_opts)
   if is_session(session_or_opts) then
     session = session_or_opts
   else
-    -- logout only opens the session: a refresh would save it under a new id,
-    -- and logout must revoke the id of the cookie that was sent
+    -- logout only opens the session: a refresh would save it and issue a cookie
+    -- that the logout clears right away
     local is_logout = path == (opts.logout_path or "/logout")
                    and path ~= openidc_get_redirect_uri_path(opts)
     session, err = openidc_start_session(session_or_opts, is_logout)
