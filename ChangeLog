@@ -1,6 +1,19 @@
 07/01/2026
 - propagate session destroy and closed-mode revocation store failures from
   logout and session start instead of continuing as if logout succeeded
+- log a warning when lua-resty-session 4.5.0 rejects an exchanged session
+  cookie that is used again (`session:is_reused()`); require
+  lua-resty-session >= 4.5.0
+- destroy (revoke) a session cookie that another request has exchanged but that can still
+  be read within stale_ttl ("stale" state) on logout; it was skipped, so logout did not
+  revoke it
+- on logout, revoke the tokens (revoke_tokens_on_logout) even when the session could not be
+  destroyed, and then return the destroy failure
+- return the failure of saving the session when starting the authorization flow and when
+  completing it at the redirect URI, instead of redirecting without a session cookie
+- with revocation_fail_mode closed, also propagate the failures of refreshing a session
+  ("unable to claim session exchange", "unable to check session exchange",
+  "unable to read session exchange"), not only of opening it
 - do not use the shared JWT verification cache for bearer JWT validation
   calls that pass additional claim validators, preventing a token accepted
   by one validator set from bypassing a stricter validator set on cache hit.
